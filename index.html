@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搬家出清選單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly neighbourhood moving sale, clear prices, nothing pushy
+   IDEA a café menu board: items with dotted leaders to the price, set menus as combos
+   PICTURE a shop-window strip of the actual furniture standing on an oak floor
+   COLOUR forest green band, white paper, oak #c98b4e, tomato price tags #d9472b
+   TYPE Archivo for numbers and English, Noto Sans TC for Chinese
+   LAYOUT laptop: band, combo row, menu list beside a sticky order card; phone: stacked with a slim total bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111613);--ink:light-dark(#18201c,#eef1ec);--mute:light-dark(#5d6862,#a5b0aa);--line:light-dark(#dfe4e0,#2a332e);--card:light-dark(#f4f6f2,#19201c);--green:#1f3b33;--green2:#2c5246;--oak:#c98b4e;--tag:#d9472b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.num,.en{font-family:Archivo,"Noto Sans TC",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--green);color:#f3f1e8}
+.top{padding-top:clamp(28px,4vw,52px);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900;text-wrap:balance}
+h1 .en{display:block;font-size:.5em;font-weight:700;letter-spacing:0;margin-top:8px;color:#d7cfb8}
+.hside{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{color:#f3f1e8;border:1px solid rgba(243,241,232,.4);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.langs a:hover{border-color:#f3f1e8}
+.langs a:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.langs a[aria-current=true]{background:#f3f1e8;color:var(--green);border-color:#f3f1e8;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--green2);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.scene{display:block;width:100%;height:clamp(130px,17vw,200px);margin-top:20px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.combos{padding-block:clamp(28px,4vw,48px) 8px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.combo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.combo h3{margin:0;font-size:19px}
+.combo h3 .en{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.combo .inc{font-size:14px;color:var(--mute);margin:0;flex:1}
+.combo .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.combo .was{color:var(--mute);text-decoration:line-through;font-size:15px}
+.save{background:var(--tag);color:#fff;border-radius:6px;font-size:13px;padding:1px 8px;font-weight:700;white-space:nowrap}
+.big{font-size:30px;font-weight:800;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:32px 64px;align-items:start}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:8px;background:var(--bg);scrollbar-width:none}
+.cats a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;min-height:40px;display:flex;align-items:center}
+.cats a:hover,.cats a:focus-visible{border-color:var(--oak);outline:none}
+section.cat{margin-top:26px}
+section.cat h2{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:0}
+section.cat h2 .en{font-size:15px;font-weight:500;color:var(--mute);margin-left:8px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.nm{font-weight:700;font-size:17px;line-height:1.35}
+.nm .en{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:2px}
+.note b{color:var(--ink);font-weight:500}
+.ref{color:var(--ink);font-weight:500;white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--oak)}
+.ref:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.price.ask{font-size:16px;font-weight:700;color:var(--tag)}
+.price{font-size:22px;font-weight:800;white-space:nowrap;text-align:right}
+button{font:inherit;cursor:pointer}
+.add{min-height:44px;min-width:92px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:0 12px;white-space:nowrap}
+.add:hover{background:var(--card)}
+.add:focus-visible,.cta:focus-visible,.combo button:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.add[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.row.st-sold .nm,.row.st-sold .price{opacity:.45;text-decoration:line-through}
+.row.st-gone{opacity:.45}
+.row.st-reserved .price{color:var(--mute)}
+.add:disabled{border-style:dashed;opacity:.6;cursor:not-allowed}
+.pcol{text-align:right}
+.th{width:72px;height:72px;border-radius:10px;border:1px solid var(--line);background-color:var(--card);background-repeat:no-repeat;padding:0;cursor:zoom-in}
+.th:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.th.none{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;color:var(--mute);cursor:default}
+.th.refimg{flex-direction:column;color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;border-style:dashed}
+.th.refimg small{display:block;font-size:9px;font-weight:400;color:var(--mute);margin-top:3px;letter-spacing:.02em}
+.th.refimg:hover{border-color:var(--ink)}
+.note.en-note{font-size:13px}
+.note.credit{font-size:12px}
+.slots{border:0;margin:0 0 14px;padding:12px 0 0;border-top:1px solid var(--line)}
+.slots legend{font-weight:700;font-size:16px;padding:0;margin-bottom:2px}
+.slots .how{margin:2px 0 8px}
+.slot{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:15px}
+.slot input{width:18px;height:18px;accent-color:var(--green2);margin:0}
+.slot:has(input:checked){border-color:var(--green2);background:var(--card);font-weight:700}
+.slot:has(input:focus-visible){outline:3px solid var(--oak);outline-offset:2px}
+.slot.full{opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.slot .num{white-space:normal;line-height:1.35}
+.note.credit a{color:inherit}
+.th.refth{position:relative;overflow:hidden;background-color:#fff;background-size:contain;background-position:center}
+.th .rtag{position:absolute;left:0;right:0;bottom:0;font-size:10px;line-height:1.5;background:rgba(20,28,24,.72);color:#fff;text-align:center;pointer-events:none}
+.refbtn{font:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:zoom-in;font-weight:500}
+.refbtn:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,14,12,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.lb img{max-width:min(92vw,900px);max-height:78vh;border-radius:10px;object-fit:contain}
+.lb figcaption{color:#fff;font-size:15px;text-align:center}
+#lbx{min-height:44px;border-radius:10px;border:0;background:#fff;color:#111;font-weight:700;padding:0 22px}
+.pcol .lbl{display:block;font:500 12px "Noto Sans TC",sans-serif;color:var(--tag);margin-bottom:-2px}
+.pcol .was{font-size:13px;color:var(--mute);white-space:nowrap;margin-top:2px}
+.pcol .was s{text-decoration-thickness:1px}
+.off{background:var(--tag);color:#fff;border-radius:5px;padding:0 6px;font-weight:700;font-size:12px}
+.stsel{min-height:44px;min-width:112px;font:inherit;font-size:16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 8px}
+.sctl{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.offb{min-height:40px;min-width:112px;border-radius:10px;border:1.5px solid var(--tag);background:transparent;color:var(--tag);font-weight:700;font-size:15px}
+.offb[aria-pressed=true]{background:var(--tag);color:#fff}
+.offb:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.stsel:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.pedit{display:inline-flex;align-items:center;gap:2px;font-size:20px;font-weight:800}
+.pedit input{width:96px;min-height:40px;font:inherit;font-size:18px;text-align:right;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+.pedit input:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.pedit.changed input{border-color:var(--tag)}
+.pcol .base{font-size:12px;color:var(--mute);margin-top:2px}
+.pedit .lbl{white-space:nowrap;margin:0 4px 0 0}
+.seller{background:var(--oak);color:#1a120a}
+.sbar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-block:12px}
+.sbar b{margin-right:12px}
+.smsg{font-size:14px}
+#smode{min-height:44px;border-radius:10px;border:0;background:#1a120a;color:#fff;font-weight:700;padding:0 16px}
+#smode:disabled{opacity:.5}
+#smode:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.combo button{min-height:44px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:700;margin-top:6px}
+.combo button[aria-pressed=true]{background:var(--oak)}
+aside{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+aside h2{font-size:24px}
+.sel{list-style:none;margin:12px 0;padding:0}
+.sel li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sel li span:last-child{white-space:nowrap}
+.sel .disc{color:var(--tag);font-weight:700}
+.empty{color:var(--mute);font-size:15px;margin:12px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 14px}
+.tot .big{font-size:34px}
+.dep{margin:-6px 0 14px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.dep>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dep1 b{font-size:20px;color:var(--tag)}
+.dep2{color:var(--mute);margin-top:2px}
+.dep .num{white-space:nowrap}
+.cta{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--tag);color:#fff;font-weight:700;font-size:16px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.clear{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 0;min-height:44px;font-size:14px}
+.msg{width:100%;min-height:120px;font:14px/1.5 "Noto Sans TC",sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);margin-top:8px;resize:vertical}
+.how{font-size:14px;color:var(--mute);margin:14px 0 0}
+.ok{color:var(--green2);font-weight:700;font-size:14px;min-height:22px;margin:8px 0 0}
+:root[data-theme=dark] .ok{color:#8fd0b5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{color:#8fd0b5}}
+footer{background:var(--green);color:#d7cfb8;font-size:14px;padding-block:24px}
+footer p{margin:4px 0}
+.bar{display:none}
+@media(min-width:900px){.cats{position:sticky;top:0;z-index:2}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:860px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--green);color:#fff;padding:10px max(16px,5vw) calc(10px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:12px}.bar a{color:#fff;font-weight:700;background:var(--tag);border-radius:10px;padding:10px 16px;text-decoration:none;white-space:nowrap}.bar[hidden]{display:none}body{padding-bottom:72px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .add,.row .stsel,.row .sctl{grid-column:3;grid-row:1 / span 2;align-self:center}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .th{width:64px;height:64px;grid-row:1 / span 2}.row .pcol{grid-column:2;grid-row:2;text-align:left}.row .price{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.add,.combo button{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1><span data-t="h1">搬家出清選單</span><span class="en" data-t="h1s">Moving Sale · West Ryde</span></h1>
+    <div class="hside">
+    <ul class="facts">
+      <li data-t="f1">只限自取 Pickup only</li>
+      <li>West Ryde NSW 2114</li>
+      <li data-t="f3">2023 年購入</li>
+      <li data-t="f4">價格為澳幣 AUD</li>
+      <li data-t="f5">需先付 20% 訂金 20% deposit</li>
+    </ul>
+    <nav class="langs" aria-label="語言 Language"><a href="#zh" data-lang="zh" lang="zh-Hant">繁體中文</a><a href="#cn" data-lang="cn" lang="zh-Hans">简体中文</a><a href="#en" data-lang="en" lang="en">English</a><a href="#all" data-lang="both">中英對照</a></nav>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824c"/><stop offset="1" stop-color="#8e5f33"/></linearGradient>
+      <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ab72"/><stop offset="1" stop-color="#c98b4e"/></linearGradient>
+      <g id="wb"><path d="M0 0v-62q0-14 14-16h32q14 2 14 16v62" fill="none" stroke="#d9a066" stroke-width="5"/><path d="M12 -58q18 26 36 0" fill="none" stroke="#d9a066" stroke-width="4"/><rect x="-4" y="-34" width="68" height="8" rx="3" fill="#ead2b0"/><path d="M2 -26l-4 58M58 -26l4 58" stroke="#c98b4e" stroke-width="5"/></g>
+    </defs>
+    <rect y="176" width="1200" height="24" fill="url(#fl)"/>
+    <g fill="#183029" opacity=".55"><ellipse cx="280" cy="178" rx="150" ry="6"/><ellipse cx="600" cy="178" rx="170" ry="6"/><ellipse cx="900" cy="178" rx="130" ry="6"/></g>
+    <!-- lamp -->
+    <g><path d="M70 176h40" stroke="#e9e4d6" stroke-width="5" stroke-linecap="round"/><path d="M90 176V62" stroke="#e9e4d6" stroke-width="4"/><path d="M62 64l14-34h28l14 34z" fill="#f2c879"/><path d="M90 30h14l14 34H90z" fill="#d9a64d"/></g>
+    <!-- sofa -->
+    <g><rect x="150" y="84" width="260" height="58" rx="18" fill="#9aa39d"/><rect x="150" y="84" width="260" height="10" rx="5" fill="#b4bcb6"/><rect x="134" y="112" width="292" height="50" rx="14" fill="#878f89"/><rect x="134" y="104" width="34" height="58" rx="12" fill="#9aa39d"/><rect x="392" y="104" width="34" height="58" rx="12" fill="#9aa39d"/><rect x="172" y="110" width="104" height="18" rx="8" fill="#a8b0aa"/><rect x="284" y="110" width="104" height="18" rx="8" fill="#a8b0aa"/><path d="M150 162l-4 14M410 162l4 14" stroke="#c98b4e" stroke-width="6" stroke-linecap="round"/></g>
+    <!-- dining set -->
+    <use href="#wb" x="452" y="144"/>
+    <use href="#wb" x="688" y="144"/>
+    <g><rect x="500" y="110" width="200" height="12" rx="6" fill="url(#oak)"/><rect x="500" y="110" width="200" height="3" rx="1.5" fill="#f0c896"/><path d="M520 122l-10 54M680 122l10 54M540 122l-6 54M660 122l6 54" stroke="#c98b4e" stroke-width="7" stroke-linecap="round"/><rect x="560" y="96" width="26" height="14" rx="4" fill="#e9e4d6"/><path d="M620 108q8-26 22-30M630 108q-10-22 0-36" stroke="#6fa38a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="616" y="98" width="22" height="12" rx="3" fill="#d9472b"/></g>
+    <!-- tv unit + tv -->
+    <g><rect x="800" y="132" width="210" height="40" rx="5" fill="url(#oak)"/><rect x="810" y="140" width="58" height="24" rx="3" fill="#8e5f33"/><rect x="876" y="140" width="58" height="24" rx="3" fill="#a36e3d"/><rect x="942" y="140" width="58" height="24" rx="3" fill="#8e5f33"/><path d="M812 172v4M998 172v4" stroke="#8e5f33" stroke-width="6"/><rect x="840" y="52" width="130" height="74" rx="4" fill="#0e1613"/><rect x="845" y="57" width="120" height="64" rx="2" fill="#2c5246"/><path d="M845 57h120L905 121H845z" fill="#3a6658"/><path d="M896 126h18l4 6h-26z" fill="#0e1613"/></g>
+    <!-- espresso machine on unit -->
+    <g><rect x="952" y="98" width="44" height="34" rx="4" fill="#c7ccc9"/><rect x="952" y="98" width="44" height="7" rx="3" fill="#e5e8e6"/><circle cx="984" cy="114" r="6" fill="#0e1613"/><rect x="960" y="116" width="12" height="8" fill="#0e1613"/></g>
+    <!-- plant -->
+    <g><path d="M1062 176l-8-40h48l-8 40z" fill="#e9e4d6"/><path d="M1054 136h48l-2 8h-44z" fill="#d6d0bf"/><g fill="#5f9a7f"><ellipse cx="1060" cy="104" rx="10" ry="30" transform="rotate(-30 1060 104)"/><ellipse cx="1096" cy="102" rx="10" ry="32" transform="rotate(28 1096 102)"/><ellipse cx="1078" cy="94" rx="11" ry="38"/></g><g fill="#7cb89a"><ellipse cx="1078" cy="94" rx="4" ry="34"/></g></g>
+    <!-- vacuum -->
+    <g><path d="M1146 176V70" stroke="#c9a3d9" stroke-width="5"/><rect x="1136" y="60" width="22" height="34" rx="6" fill="#d7b35c"/><circle cx="1147" cy="72" r="4" fill="#d9472b"/><rect x="1128" y="168" width="36" height="10" rx="4" fill="#7d5aa0"/></g>
+  </svg>
+</header>
+<div class="seller" id="seller" hidden><div class="wrap sbar"><div><b>賣家管理</b><span class="smsg" id="smsg"></span></div><button id="smode" type="button" aria-pressed="false">開啟賣家模式</button></div></div>
+
+<div class="wrap combos" id="combos">
+  <h2 data-t="ch2">整組帶走比較划算</h2>
+  <p class="sub" data-t="csub">Bundle deals: 整組購買自動套用優惠價，也可以單件購買。</p>
+  <div class="cgrid" id="cgrid"></div>
+</div>
+
+<div class="wrap main">
+  <div>
+    <nav class="cats" id="cats" aria-label="分類"></nav>
+    <div id="menu"></div>
+    <p class="how" data-t="how1">頂部插圖僅為示意。實際品況、尺寸、型號與照片，歡迎私訊詢問。「原價」來自 2023 年發票或購物紀錄，「建議零售價」取自品牌官網，「新品參考」是同類新品的大約價格，僅供參考；「參考商品頁」連到官方或零售商的同型號頁面，照片與規格以該頁為準。照片為實拍，點縮圖可放大。最後更新：2026 年 12 月 6 日。</p>
+  </div>
+  <aside id="list" aria-live="polite">
+    <h2><span data-t="lh2">我的清單</span> <span class="en" data-t="lh2s" style="font-size:15px;font-weight:500;color:var(--mute)">My list</span></h2>
+    <div id="sel"></div>
+    <div class="tot"><span data-t="totl">合計 Total</span><span class="big num" id="tot">$0</span></div>
+    <div class="dep" id="dep" hidden><div class="dep1"><span data-t="depl">先付 20% 訂金 Deposit</span><b class="num" id="depv"></b></div><div class="dep2"><span data-t="ball">取貨時付餘款 Balance at pickup</span><span class="num" id="balv"></span></div></div>
+    <p class="how" id="askn" hidden style="margin:-6px 0 12px" data-t="askn">標示「私訊詢問」的品項價格另議，未計入合計。</p>
+    <fieldset class="slots" id="slots" hidden>
+      <legend data-t="slh">預約取貨時間 Pickup time</legend>
+      <p class="how" data-t="slp">選一個方便的時段，會一起寫進訊息裡；付了 20% 訂金、賣家確認後才算預約成功。</p>
+      <div id="slotlist"></div>
+    </fieldset>
+    <button class="cta" id="copy" type="button" data-t="copy">複製清單，私訊給賣家</button>
+    <p class="ok" id="ok"></p>
+    <textarea class="msg" id="msg" readonly aria-label="要傳給賣家的訊息"></textarea>
+    <button class="clear" id="clear" type="button" data-t="clear">清空清單</button>
+    <p class="how" data-t="how2">按「加入」挑選想要的品項，複製上方訊息後，到你看到這份清單的地方（Facebook Marketplace、Gumtree 或社團）私訊賣家。需先付 20% 訂金才會保留商品與取貨時段，餘款取貨時付清；先付訂金者優先。</p>
+  </aside>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="實拍照片"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button id="lbx" type="button" data-t="close">關閉</button></div>
+<div class="bar" id="bar" hidden><span><span id="bcount">0</span> <span data-t="bunit">件</span> · <b class="num" id="btot">$0</b></span><a href="#list" data-t="view">查看清單</a></div>
+
+<footer><div class="wrap"><p>Moving sale · West Ryde NSW 2114 · Pickup only</p><p data-t="foot2">家具與家電皆於 2023 年購入，使用約 3 年，均為二手現況出售。</p></div></footer>
+
+<script>
+{
+const CATS=[
+  {id:'dining',zh:'客廳與餐廳',en:'Living & dining'},
+  {id:'appliance',zh:'品牌家電',en:'Appliances'},
+  {id:'office',zh:'書房與辦公',en:'Home office'},
+  {id:'bedroom',zh:'臥室',en:'Bedroom'},
+  {id:'bedding',zh:'枕頭與被子',en:'Pillows & bedding'},
+  {id:'other',zh:'收納與其他',en:'Storage & other'},
+  {id:'misc',zh:'書籍與廚房用品',en:'Books & kitchenware'}
+];
+/* orig：原價（ol 為標籤）；est：新品參考價範圍；pic：實拍照片 [檔名, 放大%, 位置] */
+const ITEMS=[
+  {id:'chairs',cat:'dining',zh:'Lounge Lovers Ark 橡木餐椅 × 4',en:'Lounge Lovers Ark dining chairs, oak × 4',note:'4 張一起賣；官網原價 $199／張，當時特價 $149',ref:'https://www.loungelovers.com.au/ark-dining-chair',orig:796,price:320,pic:['living',260,'24% 66%']},
+  {id:'table',cat:'dining',zh:'北歐風圓角木質餐桌',en:'Scandinavian timber dining table, rounded corners',est:[500,900],price:280,pic:['living',190,'18% 62%']},
+  {id:'sofa',cat:'dining',zh:'灰色布面雙人沙發床',en:'Grey fabric 2-seater sofa bed',note:'可展開成床，兼具沙發及睡床功能，適合小型住宅及訪客留宿',noteEn:'Converts easily from a comfortable 2-seater sofa into a bed, ideal for guests and small apartments.',est:[600,1000],price:280,pic:['sofa',110,'40% 50%']},
+  {id:'tv',cat:'dining',zh:'Sony 大尺寸平面電視',en:'Sony large flat-screen TV',note:'尺寸與型號請私訊詢問',est:[500,1200],price:350,pic:['living2',300,'100% 47%']},
+  {id:'tvunit',cat:'dining',zh:'原木色電視櫃（開放式收納格）',en:'Timber TV unit with open shelves',est:[250,450],price:120,pic:['living2',300,'100% 57%']},
+  {id:'dyson',cat:'appliance',zh:'Dyson V12 Detect Slim Complete 無線吸塵器',en:'Dyson V12 Detect Slim Complete cordless vacuum (gold)',note:'金色限定款，含落地充電架',ref:'https://www.dyson.com.au/products/vacuum-cleaners/stick-vacuums/dyson-v12-detect-slim/shop-all',orig:1399,ol:'建議零售價',price:380,pic:['living',330,'84% 64%']},
+  {id:'breville',cat:'appliance',zh:'Breville The Barista Express 咖啡機',en:'Breville The Barista Express espresso machine',ref:'https://www.breville.com/en-au/product/BES870',orig:999,ol:'建議零售價',price:350,refpic:1},
+  {id:'fridge',cat:'appliance',zh:'LG 420L 下置冷凍雙門冰箱',en:'LG 420L bottom-mount fridge, dark graphite (GB-455UPLE)',buy:'2023 年 7 月購入',note:'4 星能源效率（390 kWh／年）；需自備搬運人手與車輛',ref:'https://www.binglee.com.au/products/lg-gb-455uple-454l-bottom-mount-fridge-dark-graphite',orig:948,price:350,pic:['fridge',130,'50% 60%']},
+  {id:'ricecooker',cat:'appliance',zh:'Tiger 10 人份壓力 IH 電子鍋',en:'Tiger 10-cup pressure IH rice cooker (JPKG18A)',buy:'2023 年 7 月購入',ref:'https://www.tiger-corporation.com/en/aus/product/rice-cooker/jpk-g-a/',orig:670,price:280,refpic:1},
+  {id:'kettle',cat:'appliance',zh:'Breville the Crystal Clear 玻璃快煮壺',en:'Breville the Crystal Clear glass kettle (BKE750CLR)',buy:'2023 年 7 月購入',ref:'https://www.breville.com/en-au/product/bke750',orig:119,price:40,refpic:1},
+  {id:'jug',cat:'appliance',zh:'Philips 4L 濾水壺（綠色）',en:'Philips 4L water filter jug, green (AWP2938)',buy:'2023 年 7 月購入',ref:'https://www.philips.com.au/c-p/AWP2938GNT_79/water-filter-pitcher/overview',orig:49,price:10,refpic:1},
+  {id:'airfryer',cat:'appliance',zh:'白色氣炸鍋',en:'White air fryer',note:'品牌與容量請私訊詢問',est:[80,200],price:40,pic:['airfryer',100,'50% 50%']},
+  {id:'soda',cat:'appliance',zh:'SodaStream 氣泡水機套組',en:'SodaStream sparkling water maker set',note:'含氣泡水機、1L 金屬水瓶 × 2；不含 CO2 鋼瓶。機型請私訊詢問',est:[130,170],price:50,refpic:1},
+  {id:'blender',cat:'appliance',zh:'果汁機',en:'Blender',note:'交換禮物收到，近乎全新',noteEn:'Received as a gift, nearly new.',est:[50,150],price:30},
+  {id:'monitor',cat:'office',zh:'LG 34 吋曲面超寬螢幕 34WR50QC',en:'LG 34" curved UltraWide QHD 100Hz monitor (34WR50QC)',note:'3440 × 1440、FreeSync',ref:'https://www.lg.com/au/monitors/ultrawide/34wr50qc-b/',orig:599,ol:'建議零售價',price:220,pic:['office',260,'45% 42%'],refpic:1},
+  {id:'desk',cat:'office',zh:'木質圓角書桌（白色桌腳、附抽屜）',en:'Timber desk with white legs and drawer',est:[150,300],price:100,pic:['office',190,'42% 58%']},
+  {id:'longdesk',cat:'office',zh:'IKEA LISABO 書桌（梣木貼皮 118 × 45）',en:'IKEA LISABO desk, ash veneer, 118 × 45 cm',ref:'https://www.ikea.com/au/en/p/lisabo-desk-ash-veneer-10361746/',orig:249,ol:'新品售價',price:80,pic:['office',170,'72% 72%']},
+  {id:'micke',cat:'office',zh:'IKEA MICKE 白色書桌連上層收納架',en:'IKEA MICKE white desk with storage and hutch',note:'完整尺寸 105 × 50 × 140 cm（桌面 105 × 50 cm，上層收納架 105 × 65 cm）；附抽屜、側邊收納櫃及上層收納架，適合居家辦公及學習；組合產品編號 092.233.22',ref:'https://www.ikea.com/au/en/p/micke-desk-white-s09223322/',orig:189,ol:'新品參考價',price:65,refpic:1},
+  {id:'chair',cat:'office',zh:'曲面木椅（米白布面座墊）',en:'Curved timber chair, cream upholstered seat',est:[100,200],price:30,pic:['office',230,'28% 70%']},
+  {id:'gamechair',cat:'office',zh:'CORSAIR T3 RUSH 炭灰色布面電競椅',en:'CORSAIR T3 RUSH fabric gaming chair, charcoal',note:'透氣布面、4D 可調式扶手、椅背傾斜角度可調；實際商品較可能是初代版本，新品參考價取自 2023 更新版',ref:'https://www.corsair.com/ww/en/p/gaming-chairs/cf-9010029-ww/t3-rush-gaming-chair-charcoal-cf-9010029-ww',orig:509,ol:'新品參考價',price:175,refpic:1},
+  {id:'crosschair',cat:'office',zh:'黑色交叉椅背高腳椅',en:'Black cross-back tall chair',est:[50,100],price:30,pic:['office',260,'22% 50%']},
+  {id:'macbook',cat:'office',zh:'MacBook 筆記型電腦',en:'MacBook laptop',note:'年份、規格與價格請私訊詢問',price:null,pic:['office',380,'70% 57%']},
+  {id:'keyboard',cat:'office',zh:'白色無線鍵盤',en:'White wireless keyboard',est:[130,180],price:70,pic:['office',420,'45% 52%']},
+  {id:'mouse',cat:'office',zh:'無線滑鼠',en:'Wireless mouse',est:[20,100],price:20,pic:['office',480,'55% 51%']},
+  {id:'stand',cat:'office',zh:'筆電增高架',en:'Laptop stand',est:[30,70],price:20,pic:['office',380,'25% 42%']},
+  {id:'mat',cat:'office',zh:'黑色桌墊',en:'Black desk mat',est:[20,40],price:10,pic:['office',260,'43% 53%']},
+  {id:'lamp',cat:'office',zh:'白色 LED 折疊檯燈（無線充電＋LCD 時鐘）',en:'White folding LED desk lamp with wireless charger and LCD clock',note:'同型號：LED Desk Lamp with Fast Wireless Charger（V195-LED-LAMP）；10W 無線充電、USB 充電孔，LCD 顯示時間、鬧鐘、日期與溫度，3 種色溫、5 段觸控調光，可折疊收納',ref:'https://cedrixlighting.com.au/product/led-desk-lamp-with-fast-wireless-charger-clock-alarm-date-temperature/',est:[52,78],price:15,pic:['lamp',100,'50% 50%']},
+  {id:'whiteboard',cat:'office',zh:'移動式白板（附腳架與滾輪）',en:'Mobile whiteboard on a wheeled stand',note:'附腳架與滾輪，可以整台推著移動；同類型新品約 $179–369',ref:'https://officeworks.com.au/shop/officeworks/p/j-burrows-magnetic-mobile-whiteboard-900x1200mm-white-frame-jbcombwhwd',est:[179,369],price:40},
+  {id:'bed',cat:'bedroom',zh:'深灰色布面單人床架',en:'Dark grey upholstered single bed frame',note:'尺寸請私訊確認',est:[200,400],price:120,pic:['bed',170,'72% 60%']},
+  {id:'mattress',cat:'bedroom',zh:'IKEA VATNESTRÖM 單人獨立筒床墊（超硬）',en:'IKEA VATNESTRÖM pocket spring mattress, extra firm, single',note:'92×189 cm，厚 26 cm，10 年品質保證；搭配上面的單人床架',ref:'https://www.ikea.com/au/en/search/?q=VATNESTROM',orig:899,ol:'悉尼 IKEA 售價',price:180,pic:['bed',200,'70% 57%'],refpic:1},
+  {id:'mattressq',cat:'bedroom',zh:'IKEA LYNGÖR 床墊式床架 Queen（VÅGSTRANDA 硬式床墊）',en:'IKEA LYNGÖR divan bed, VÅGSTRANDA firm, light blue/dark grey, queen',note:'床墊與底座一體的床，VÅGSTRANDA 硬式獨立筒，淺藍／深灰',ref:'https://www.ikea.com/au/en/p/lyngoer-divan-bed-vagstranda-firm-light-blue-dark-grey-s29613891/',orig:1318,ol:'原價',price:150,refpic:1},
+  {id:'shelf',cat:'other',zh:'IKEA PLATSA 開放式層架（白色 60 × 40 × 180）',en:'IKEA PLATSA open shelving unit, white, 60 × 40 × 180 cm',ref:'https://www.ikea.com/au/en/p/platsa-open-shelving-unit-white-70452569',orig:180,ol:'原價',price:70,pic:['shelf',100,'50% 50%']},
+  {id:'shoerack',cat:'other',zh:'竹製三層鞋架',en:'Bamboo 3-tier shoe rack',est:[20,40],price:10,pic:['shoe',140,'35% 45%']},
+  {id:'router',cat:'other',zh:'TP-Link 無線路由器',en:'TP-Link wireless router',note:'型號請私訊詢問',est:[40,80],price:15,pic:['shelf',520,'64% 17%']},
+  {id:'rack1',cat:'other',zh:'IKEA FROST 白色曬衣架（第 1 組）',en:'IKEA FROST white drying rack (1 of 2)',note:'共 2 組，可單買，也可以兩組一起帶走',price:10,pic:['rack',100,'50% 45%'],refpic:1},
+  {id:'rack2',cat:'other',zh:'IKEA FROST 白色曬衣架（第 2 組）',en:'IKEA FROST white drying rack (2 of 2)',note:'共 2 組，可單買，也可以兩組一起帶走',price:10,pic:['rack',100,'50% 45%'],refpic:1},
+  {id:'raskog',cat:'other',zh:'IKEA RÅSKOG 三層推車（白色）',en:'IKEA RÅSKOG 3-tier trolley, white',note:'金屬三層置物推車，附輪子，廚房、浴室、書桌旁都好用',ref:'https://www.ikea.com/au/en/p/raskog-trolley-white-20586788/',orig:46,ol:'IKEA 官網售價',price:15,refpic:1},
+  {id:'campchair',cat:'other',zh:'黑色折疊露營椅（附扶手與杯架）',en:'Black folding camping chair with armrests and cup holder',note:'可折疊收納，一邊扶手附杯架',est:[15,55],price:10,pic:['campchair',130,'20% 35%'],refpic:1},
+  {id:'yogamat',cat:'other',zh:'藍色加厚瑜珈墊',en:'Blue thick yoga mat',note:'加厚款，適合瑜珈、伸展、居家運動',est:[9,25],price:5,pic:['yogamat',260,'50% 50%'],refpic:1},
+  {id:'lens',cat:'other',zh:'Canon EF 24-70mm f/2.8L USM 鏡頭（初代）',en:'Canon EF 24-70mm f/2.8L USM lens (original version, not Mark II)',note:'初代款，非 II 代；已停產，沒有新品售價可參考。鏡頭狀況、配件請私訊詢問',price:650,refpic:1,credit:{by:'Daniel Dionne',lic:'CC BY-SA 2.0',licUrl:'https://creativecommons.org/licenses/by-sa/2.0/',src:'https://commons.wikimedia.org/wiki/File:Canon_24-70mm_f2.8_lens.jpg'}},
+  {id:'piano',cat:'other',zh:'Carter 61 鍵發光電子琴（附琴架）',en:'Carter 61-key lighting electronic keyboard with stand',note:'61 鍵發光琴鍵、50 首示範曲、255 種節奏；耳機、譜架等配件是否齊全請私訊詢問',ref:'https://www.catch.com.au/product/carter-61-key-lighting-electronic-keyboard-piano-with-stand-3862863/',price:75,refpic:1},
+  {id:'books',cat:'misc',zh:'二手書籍任選 5 本',en:'Second-hand books – pick any 5',price:10},
+  {id:'tableware',cat:'misc',zh:'日常餐具（普通碗、碟、杯子）任選 5 件',en:'Tableware (bowls, plates, cups) – pick any 5',price:10},
+  {id:'cutlery',cat:'misc',zh:'刀叉餐具（普通刀叉、湯匙、筷子）任選 5 件',en:'Cutlery (knives, forks, spoons, chopsticks) – pick any 5',price:4},
+  {id:'pots',cat:'misc',zh:'鍋具',en:'Pots and pans',note:'每個 $10；款式與數量請私訊詢問',price:10},
+  {id:'knives',cat:'misc',zh:'廚房刀具',en:'Kitchen knives',note:'每把 $10；款式與數量請私訊詢問',price:10},
+  {id:'pillow',cat:'bedding',zh:'枕頭',en:'Pillow',note:'每個 $5；數量與款式請私訊詢問',price:5},
+  {id:'cushion',cat:'bedding',zh:'抱枕',en:'Cushion',note:'每個 $5；數量與款式請私訊詢問',price:5},
+  {id:'quilt',cat:'bedding',zh:'被子',en:'Quilt',note:'每件 $5；尺寸與款式請私訊詢問',price:5}
+];
+const COMBOS=[
+  {id:'A',zh:'北歐風餐桌椅組',en:'Dining set',items:['table','chairs'],price:550},
+  {id:'B',zh:'客廳組',en:'Living room set',items:['sofa','tv','tvunit'],price:700},
+  {id:'C',zh:'居家辦公組',en:'Home office set',items:['desk','chair','monitor'],price:320},
+  {id:'D',zh:'臥室組',en:'Bedroom set',items:['bed','mattress'],price:270}
+];
+const PICS={living:'客廳與餐廳',living2:'客廳',sofa:'沙發',fridge:'冰箱',office:'書房',bed:'臥室',shelf:'PLATSA 層架與路由器',shoe:'鞋架',airfryer:'氣炸鍋',rack:'曬衣架',lamp:'檯燈',campchair:'露營椅',yogamat:'瑜珈墊'};
+/* 頁面內建狀態，給沒有登入 Claude 的訪客看：avail 可購買、reserved 已預留、sold 已售出、gone 已下架 */
+const BAKED={macbook:'gone',keyboard:'gone',mouse:'gone'};
+/* 頁面內建價格（賣家改過的），給沒有登入 Claude 的訪客看：{品項id: 價格或 null} */
+const BAKEDP={};
+const LABEL={avail:'可購買',reserved:'已預留',sold:'已售出',gone:'已下架'};
+/* 可預約取貨時段：d 是日期（YYYY-MM-DD），t 中文時間，te 英文時間；full:1 表示已約滿。過了的日期自動隱藏 */
+const SLOTS=[
+  {d:'2026-12-27',t:'下午 2:00–5:00',te:'2:00 PM – 5:00 PM'},
+  {d:'2026-12-28',t:'上午 9:00–下午 5:00',te:'9:00 AM – 5:00 PM'},
+  {d:'2027-01-05',t:'上午 9:00–下午 5:00',te:'9:00 AM – 5:00 PM'},
+  {d:'2027-01-06',t:'上午 9:00–下午 5:00',te:'9:00 AM – 5:00 PM'},
+  {d:'2027-01-07',t:'上午 9:00–下午 1:00',te:'9:00 AM – 1:00 PM'}
+];
+const LABEL_EN={avail:'Available',reserved:'Reserved',sold:'Sold',gone:'Removed'};
+/* 語言：#zh 只顯示中文、#en 只顯示英文、沒有或 #all 為中英對照 */
+const LANGS={zh:'zh',cn:'cn',en:'en',all:'both'};
+let LANG=LANGS[location.hash.slice(1)]||'both';
+const L=(zh,en)=>LANG==='en'?en:zh;
+const NM=i=>LANG==='en'?i.en:i.zh;
+const NAMEHTML=o=>LANG==='both'?`${o.zh}<span class="en">${o.en}</span>`:esc(LANG==='en'?o.en:o.zh);
+const short=n=>n.replace(/（.*?）/g,'').replace(/\s*\(.*?\)/g,'').replace(/,.*$/,'');
+const PICS_EN={living:'living & dining room',living2:'living room',sofa:'sofa',fridge:'fridge',office:'study',bed:'bedroom',shelf:'PLATSA shelf and router',shoe:'shoe rack',airfryer:'air fryer',rack:'drying racks',lamp:'desk lamp',campchair:'camping chair',yogamat:'yoga mat'};
+const OL_EN={'原價':'Original price','建議零售價':'RRP','新品售價':'New price','悉尼 IKEA 售價':'IKEA Sydney price','新品參考價':'New price','IKEA 官網售價':'IKEA price'};
+const EN={
+  chairs:'Sold as a set of 4. Listed at $199 each on the official site; bought on sale at $149 each.',
+  tv:'Ask for size and model.',
+  dyson:'Gold limited edition, with floor dock.',
+  fridge:'4-star energy rating (390 kWh/year). Please bring your own helpers and vehicle.',
+  airfryer:'Ask for brand and capacity.',
+  soda:'Includes the machine and 2 × 1L metal bottles. CO2 cylinder not included. Ask for the model.',
+  monitor:'3440 × 1440, FreeSync.',
+  micke:'Overall 105 × 50 × 140 cm (desktop 105 × 50 cm, hutch 105 × 65 cm). Drawer, side cabinet and hutch; great for working or studying at home. Article no. 092.233.22.',
+  gamechair:'Breathable fabric, 4D armrests, reclining backrest. Most likely the original version; the new price shown is for the 2023 update.',
+  macbook:'Ask for year, specs and price.',
+  bed:'Ask for the exact size.',
+  mattress:'92 × 189 cm, 26 cm thick, 10-year guarantee. Fits the single bed frame above.',
+  mattressq:'Mattress and base in one. VÅGSTRANDA firm pocket springs, light blue/dark grey.',
+  router:'Ask for the model.',
+  lamp:'Same model as the LED Desk Lamp with Fast Wireless Charger (V195-LED-LAMP): 10W wireless charging, USB port, LCD with time, alarm, date and temperature, 3 colour temperatures, 5-step touch dimming, folds flat.',
+  pots:'$10 each. Ask about how many and which styles.',
+  knives:'$10 each. Ask about how many and which styles.',
+  pillow:'$5 each. Ask about how many and which styles.',
+  cushion:'$5 each. Ask about how many and which styles.',
+  quilt:'$5 each. Ask about size and style.',
+  piano:'61 light-up keys, 50 demo songs, 255 rhythms. Ask whether the headphones, music stand and other accessories are included.',
+  rack1:'2 available. Buy one or take both.',
+  rack2:'2 available. Buy one or take both.',
+  whiteboard:'On a stand with wheels, so it rolls around in one piece. Similar boards sell new for about $179–369.',
+  raskog:'Metal 3-tier storage trolley on wheels. Handy in the kitchen, bathroom or next to a desk.',
+  yogamat:'Extra-thick mat for yoga, stretching and home workouts.',
+  campchair:'Folds flat for storage. Cup holder on one armrest.',
+  lens:'Original version, not the Mark II. Discontinued, so there is no new price to compare. Ask about condition and accessories.'
+};
+const T={
+  h1:{zh:'搬家出清選單',en:'Moving sale'},
+  h1s:{zh:'',en:'West Ryde, Sydney'},
+  f1:{zh:'只限自取',en:'Pickup only'},
+  f3:{zh:'2023 年購入',en:'Bought in 2023'},
+  f4:{zh:'價格為澳幣 AUD',en:'Prices in AUD'},
+  ch2:{zh:'整組帶走比較划算',en:'Take the whole set and save'},
+  csub:{zh:'整組購買自動套用優惠價，也可以單件購買。',en:'Bundle prices apply automatically when you pick a whole set. Single items are fine too.'},
+  how1:{zh:null,en:'The illustration at the top is decorative. Feel free to ask about condition, size, model or more photos. "Original price" comes from 2023 invoices or receipts, "RRP" from the brand\'s website, and "New approx." is a rough price for a similar new item, for reference only. "Product page" links to the same model on the brand or retailer site. Photos show the actual items unless marked "Ref. image"; tap a thumbnail to enlarge. Last updated 6 December 2026.'},
+  lh2:{zh:'我的清單',en:'My list'},
+  lh2s:{zh:'',en:''},
+  totl:{zh:'合計',en:'Total'},
+  askn:{zh:null,en:'Items marked "Ask" are priced on request and are not included in the total.'},
+  copy:{zh:null,en:'Copy my list to message the seller'},
+  clear:{zh:null,en:'Clear list'},
+  how2:{zh:null,en:'Tap "Add" on the items you want, copy the message above, then message the seller wherever you found this list (Facebook Marketplace, Gumtree or a group). A 20% deposit holds your items and pickup time; pay the rest at pickup. First deposit gets priority.'},
+  close:{zh:null,en:'Close'},
+  bunit:{zh:null,en:'items'},
+  view:{zh:null,en:'View list'},
+  slh:{zh:'預約取貨時間',en:'Pickup time'},
+  slp:{zh:null,en:'Pick a time that suits you; it goes into your message. Your booking is confirmed once you pay the 20% deposit and the seller confirms.'},
+  f5:{zh:'需先付 20% 訂金',en:'20% deposit required'},
+  depl:{zh:'先付 20% 訂金',en:'20% deposit (pay first)'},
+  ball:{zh:'取貨時付餘款',en:'Balance at pickup'},
+  foot2:{zh:null,en:'All furniture and appliances were bought in 2023 and used for about 3 years. Sold second-hand, as is.'}
+};
+/* 簡體：先換用語，再逐字轉換（對照表由 macOS 的 Hant-Hans 轉換產生） */
+const T2S='來来個个側侧備备傳传傾倾僅仅價价優优儲储內内兩两凍冻別别動动參参問问啟启單单嗎吗圍围圓圆圖图團团報报塵尘墊垫壓压壺壶學学實实寫写寬宽對对屜屉層层屬属帶带幣币廚厨廳厅張张後后復复態态捲卷換换攝摄敗败數数斷断於于時时曬晒書书會会標标機机檔档檯台櫃柜歐欧歡欢氣气沒没況况淺浅湯汤準准溫温滾滚滿满濾滤為为無无燈灯營营狀状獨独現现產产畫画當当疊叠發发盤盘確确禮礼種种競竞筆笔節节範范簡简籤签紀纪約约納纳組组結结給给經经綠绿網网線线編编縮缩習习腦脑腳脚臥卧與与興兴著着藍蓝處处號号螢萤裡里製制複复規规視视觸触訂订計计訊讯記记訪访訴诉詢询試试該该認认語语調调請请證证譜谱議议變变讓让貨货買买貼贴資资賣卖質质購购車车較较載载輛辆輪轮輸输轉转辦办這这連连進进運运過过適适選选還还邊边鈕钮鋼钢錄录鍋锅鍵键鏡镜鐘钟門门閉闭開开間间關关際际隱隐雙双電电頁页頂顶項项預预頭头類类顯显風风餘余體体鬧闹麼么點点齊齐';
+const T2SM={};for(let k=0;k<T2S.length;k+=2)T2SM[T2S[k]]=T2S[k+1];
+const PHR=[['筆記型電腦','笔记本电脑'],['氣炸鍋','空气炸锅'],['快煮壺','电热水壶'],['電子鍋','电饭煲'],['果汁機','榨汁机'],['獨立筒','独立弹簧'],['私訊','私信'],['瑜珈','瑜伽'],['品項','商品'],['螢幕','显示器'],['滑鼠','鼠标'],['筆電','笔记本电脑'],['訊息','消息'],['澳幣','澳元'],['回覆','回复'],['層架','置物架'],[' 吋',' 英寸']];
+const hans=t=>{for(const[a,b]of PHR)t=t.split(a).join(b);return t.replace(/[\u3400-\u9fff]/g,c=>T2SM[c]||c)};
+function toHans(){
+  if(LANG!=='cn')return;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.langs'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;n=w.nextNode();){const v=hans(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+  document.querySelectorAll('[aria-label],[alt],[placeholder]').forEach(el=>{for(const a of ['aria-label','alt','placeholder']){const o=el.getAttribute(a);if(o){const v=hans(o);if(v!==o)el.setAttribute(a,v)}}});
+  const m=document.getElementById('msg');if(m&&m.value){const v=hans(m.value);if(v!==m.value)m.value=v}
+  document.title=hans(document.title);
+}
+let hansObs=null;
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyStatic(){
+  document.documentElement.lang=LANG==='en'?'en':LANG==='cn'?'zh-Hans':'zh-Hant';
+  const LK=LANG==='cn'?'zh':LANG;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    if(el.dataset.both===undefined)el.dataset.both=el.textContent;
+    const v=LANG==='both'?el.dataset.both:(T[el.dataset.t]&&T[el.dataset.t][LK]!==undefined&&T[el.dataset.t][LK]!==null?T[el.dataset.t][LK]:el.dataset.both);
+    el.textContent=v;el.hidden=v==='';
+  });
+  document.querySelectorAll('.langs a').forEach(a=>a.setAttribute('aria-current',a.dataset.lang===LANG));
+}
+const SMSG='開啟賣家模式後，可以直接改每件品項的出清價（改完按 Enter 或點別處就會儲存，清空代表「私訊詢問」），右邊的「下架」按鈕可以讓買家看不到該品項，按「重新上架」可恢復。';
+ITEMS.forEach(i=>{i.base=i.price});
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const okPrice=v=>v===null||(Number.isInteger(v)&&v>=0&&v<=100000);
+const $=s=>document.getElementById(s);
+const money=n=>'$'+n.toLocaleString('en-AU');
+const tag=n=>n==null?L('私訊詢問','Ask'):money(n);
+const sum=ids=>ids.reduce((t,id)=>t+(byId[id].price||0),0);
+let live=null,livep=null,seller=false,db=null;
+function applyPrices(){ITEMS.forEach(i=>{const v=livep?livep[i.id]:undefined;i.price=v!==undefined&&okPrice(v)?v:(i.id in BAKEDP&&okPrice(BAKEDP[i.id])?BAKEDP[i.id]:i.base)})}
+const cprice=c=>Math.min(c.price,sum(c.items));
+const st=id=>{const v=live&&live[id];return LABEL[v]?v:(BAKED[id]||'avail')};
+const open=id=>st(id)==='avail';
+const shown=id=>seller||st(id)!=='gone';
+const comboState=c=>{const s=c.items.map(st);return s.includes('gone')?'gone':s.every(x=>x==='avail')?'avail':'part'};
+let sel=new Set();
+try{JSON.parse(localStorage.getItem('ms-sel')||'[]').forEach(id=>{if(byId[id])sel.add(id)})}catch(e){}
+const save=()=>{try{localStorage.setItem('ms-sel',JSON.stringify([...sel]))}catch(e){}};
+
+let slot=null;
+try{slot=localStorage.getItem('ms-slot')}catch(e){}
+const slotKey=x=>x.d+' '+x.t;
+function slotLabel(x){
+  const [y,m,d]=x.d.split('-').map(Number);const dt=new Date(y,m-1,d);
+  return LANG==='en'
+    ?`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()]} ${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}, ${x.te||x.t}`
+    :`${y} 年 ${m} 月 ${d} 日（${'日一二三四五六'[dt.getDay()]}）${x.t}`;
+}
+function renderSlots(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const list=SLOTS.filter(x=>{const[y,m,d]=x.d.split('-').map(Number);return new Date(y,m-1,d)>=today});
+  $('slots').hidden=!list.length;
+  if(slot&&!list.some(x=>slotKey(x)===slot&&!x.full))slot=null;
+  $('slotlist').innerHTML=list.map((x,k)=>`<label class="slot${x.full?' full':''}"><input type="radio" name="slot" value="${esc(slotKey(x))}"${slotKey(x)===slot?' checked':''}${x.full?' disabled':''}><span class="num">${esc(slotLabel(x))}</span>${x.full?`<span>${L('已約滿','Fully booked')}</span>`:''}</label>`).join('');
+}
+function priceCol(i){
+  let was='';
+  if(i.orig){const off=i.price==null?0:Math.round((1-i.price/i.orig)*100);was=`<div class="was"><span>${LANG==='en'?(OL_EN[i.ol||'原價']||'Original price'):(i.ol||'原價')}</span> <s class="num">${money(i.orig)}</s>${off>0?` <span class="off">-${off}%</span>`:''}</div>`}
+  else if(i.est)was=`<div class="was"><span>${L('新品參考','New approx.')}</span> <span class="num">${money(i.est[0])}–${money(i.est[1]).slice(1)}</span></div>`;
+  if(seller)return `<div class="pcol"><label class="pedit num${i.price!==i.base?' changed':''}"><span class="lbl">出清價</span>$<input type="number" min="0" max="100000" step="5" inputmode="numeric" data-price="${i.id}" value="${i.price==null?'':i.price}" placeholder="私訊" aria-label="${i.zh} 的出清價"></label>${i.price!==i.base?`<div class="base">原定 ${tag(i.base)}</div>`:''}${was}</div>`;
+  return `<div class="pcol"><div class="price num${i.price==null?' ask':''}">${i.price==null?'':`<span class="lbl">${L('出清價','Price')}</span>`}${tag(i.price)}</div>${was}</div>`;
+}
+function rowHTML(i){
+  const s=st(i.id);
+  const ctl=seller
+    ?`<div class="sctl"><button class="offb" type="button" data-gone="${i.id}" aria-pressed="${s==='gone'}">${s==='gone'?'重新上架':'下架'}</button><select class="stsel" id="st-${i.id}" data-st="${i.id}" aria-label="${i.zh} 的狀態">${Object.keys(LABEL).map(k=>`<option value="${k}"${k===s?' selected':''}>${LABEL[k]}</option>`).join('')}</select></div>`
+    :`<button class="add" type="button" data-id="${i.id}" aria-pressed="false"${s==='avail'?'':' disabled'}>${s==='avail'?L('加入','Add'):L(LABEL[s],LABEL_EN[s])}</button>`;
+  const info=LANG==='en'?[i.buy?'Bought '+i.buy.replace(/(\d{4}) 年 (\d+) 月購入/,(m,y,mo)=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo-1]+' '+y):'',EN[i.id]||i.noteEn].filter(Boolean).join('. '):[i.buy,i.note].filter(Boolean).join('；');
+  const th=i.pic?`<button class="th" type="button" data-pic="${i.pic[0]}" data-cap="${esc(NM(i))}" aria-label="${L('看「'+i.zh+'」的實拍照片','Photo of '+esc(i.en))}" style="background-image:url(photos/${i.pic[0]}.jpg);background-size:${i.pic[1]}%;background-position:${i.pic[2]}"></button>`:i.refpic?`<button class="th refth" type="button" data-ref="${i.id}" aria-label="${L('看「'+i.zh+'」的產品參考圖（非實拍）','Reference image of '+esc(i.en)+' (not the actual item)')}" style="background-image:url(refs/${i.id}.jpg)"><span class="rtag">${L('參考圖','Ref. image')}</span></button>`:i.ref?`<a class="th none refimg" href="${i.ref}" target="_blank" rel="noopener" aria-label="${L('在官方網站看「'+i.zh+'」的產品參考圖（另開新分頁）','Official photo of '+esc(i.en)+' (opens in a new tab)')}">${L('官方<br>產品圖 ↗','Official<br>photo ↗')}<small>Reference image</small></a>`:`<div class="th none" aria-hidden="true">${L('照片<br>私訊索取','Photo<br>on request')}</div>`;
+  return `<div class="row st-${s}">${th}<div><div class="nm">${NAMEHTML(i)}</div>${(info||i.ref)?`<div class="note">${info}${i.pic&&i.refpic?` <button class="refbtn" type="button" data-ref="${i.id}">${L('產品參考圖','Reference image')}</button>`:''}${i.ref?` <a class="ref" href="${i.ref}" target="_blank" rel="noopener">${L('參考商品頁 ↗','Product page ↗')}</a>`:''}</div>`:''}${i.noteEn&&LANG==='both'?`<div class="note en-note">${i.noteEn}</div>`:''}${i.credit?`<div class="note credit">${L('參考圖攝影：','Reference photo: ')}<a href="${i.credit.src}" target="_blank" rel="noopener">${i.credit.by}</a>${L('，',', ')}<a href="${i.credit.licUrl}" target="_blank" rel="noopener">${i.credit.lic}</a>${L('，經縮小',', resized')}</div>`:''}</div>${priceCol(i)}${ctl}</div>`;
+}
+function renderMenu(){
+  const cats=CATS.filter(c=>ITEMS.some(i=>i.cat===c.id&&shown(i.id)));
+  const cs=COMBOS.filter(c=>seller||comboState(c)!=='gone');
+  $('cats').innerHTML=cats.map(c=>`<a href="#c-${c.id}">${esc(L(c.zh,c.en))}</a>`).join('')+(cs.length?`<a href="#combos">${L('組合優惠','Bundles')}</a>`:'');
+  $('menu').innerHTML=cats.map(c=>`<section class="cat" id="c-${c.id}"><h2>${NAMEHTML(c)}</h2>${ITEMS.filter(i=>i.cat===c.id&&shown(i.id)).map(rowHTML).join('')}</section>`).join('');
+  $('combos').hidden=!cs.length;
+  $('cgrid').innerHTML=cs.map(c=>{const full=sum(c.items),k=comboState(c),ok=k==='avail'&&!seller;return `<div class="combo"><h3>${NAMEHTML(c)}</h3><p class="inc">${c.items.map(id=>esc(LANG==='en'?short(byId[id].en):byId[id].zh.replace(/（.*）/,''))).join(L(' ＋ ',' + '))}</p><div class="pr"><span class="big num">${money(cprice(c))}</span>${full>cprice(c)?`<span class="was num">${money(full)}</span><span class="save">${L('省','Save')} ${money(full-cprice(c))}</span>`:''}</div><button type="button" data-combo="${c.id}" aria-pressed="false"${ok?'':' disabled'}>${k==='avail'?L('整組加入','Add set'):k==='gone'?L('已拆開出售','Sold separately'):L('部分已售出或預留','Partly sold or reserved')}</button></div>`}).join('');
+  for(const id of [...sel])if(!open(id))sel.delete(id);
+  renderSlots();
+  render();
+}
+function render(){
+  document.querySelectorAll('.add[data-id]').forEach(b=>{if(!open(b.dataset.id))return;const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?L('✓ 已加入','✓ Added'):L('加入','Add')});
+  document.querySelectorAll('[data-combo]').forEach(b=>{const c=COMBOS.find(x=>x.id===b.dataset.combo);if(b.disabled)return;const on=c.items.every(id=>sel.has(id));b.setAttribute('aria-pressed',on);b.textContent=on?L('✓ 已整組加入','✓ Set added'):L('整組加入','Add set')});
+  const picked=ITEMS.filter(i=>sel.has(i.id));
+  const deals=COMBOS.filter(c=>c.items.every(id=>sel.has(id))&&sum(c.items)>cprice(c));
+  const sub=sum(picked.map(i=>i.id));
+  const off=deals.reduce((t,c)=>t+sum(c.items)-cprice(c),0);
+  const total=sub-off;
+  const ask=picked.some(i=>i.price==null);
+  $('sel').innerHTML=picked.length?`<ul class="sel">${picked.map(i=>`<li><span>${esc(NM(i))}</span><span class="num">${tag(i.price)}</span></li>`).join('')}${deals.map(c=>`<li class="disc"><span>${L(c.zh+'優惠',c.en+' discount')}</span><span class="num">−${money(sum(c.items)-cprice(c))}</span></li>`).join('')}</ul>`:`<p class="empty">${L('還沒有挑選任何品項。按「加入」開始挑選。','Nothing picked yet. Tap “Add” to start.')}</p>`;
+  $('tot').textContent=money(total);
+  const dep=Math.round(total*0.2),bal=total-dep;
+  $('dep').hidden=!total;$('depv').textContent=money(dep);$('balv').textContent=money(bal);
+  $('askn').hidden=!ask;
+  $('copy').disabled=!picked.length;
+  const ldis=c=>money(sum(c.items)-cprice(c));
+  const sx=slot?SLOTS.find(x=>slotKey(x)===slot&&!x.full):null;
+  $('msg').value=!picked.length?'':(LANG==='en'?[
+    'Hi! I\'m interested in these items from your West Ryde moving sale:',
+    '',
+    ...picked.map(i=>`- ${i.en}  ${i.price==null?'price on request':money(i.price)}`),
+    ...deals.map(c=>`- ${c.en} bundle discount  −${ldis(c)}`),
+    '',
+    `Total: ${money(total)} AUD${ask?' (excl. price-on-request items)':''}`,
+    ...(total?[`20% deposit: ${money(dep)} (balance ${money(bal)} at pickup)`]:[]),
+    ...(sx?[`Preferred pickup time: ${slotLabel(sx)}`]:[]),
+    'Are these still available, and when could I pick them up?'
+  ]:(LANG==='zh'||LANG==='cn')?[
+    '你好！我對你在 West Ryde 的搬家出清有興趣：',
+    '',
+    ...picked.map(i=>`- ${i.zh}  ${i.price==null?'價格另議':money(i.price)}`),
+    ...deals.map(c=>`- ${c.zh}優惠  −${ldis(c)}`),
+    '',
+    `合計：${money(total)} 澳幣${ask?'（不含需報價的品項）':''}`,
+    ...(total?[`20% 訂金：${money(dep)}（餘款 ${money(bal)} 取貨時付清）`]:[]),
+    ...(sx?[`希望取貨時間：${slotLabel(sx)}`]:[]),
+    '請問還有嗎？什麼時候方便取貨？'
+  ]:[
+    '你好！我對你在 West Ryde 的搬家出清有興趣：',
+    'Hi! I\'m interested in these items from your West Ryde moving sale:',
+    '',
+    ...picked.map(i=>`- ${i.zh} / ${i.en}  ${i.price==null?'價格另議 / price on request':money(i.price)}`),
+    ...deals.map(c=>`- ${c.zh} / ${c.en} bundle discount  −${ldis(c)}`),
+    '',
+    `合計 Total: ${money(total)} AUD${ask?'（不含需報價的品項 / excl. price-on-request items）':''}`,
+    ...(total?[`20% 訂金 Deposit: ${money(dep)}（餘款 Balance ${money(bal)} 取貨時付清 at pickup）`]:[]),
+    ...(sx?[`希望取貨時間 Preferred pickup: ${slotLabel(sx)}`]:[]),
+    '請問還有嗎？什麼時候方便取貨？ Are these still available, and when could I pick up?'
+  ]).join('\n');
+  $('bar').hidden=!picked.length;
+  $('bcount').textContent=picked.length;
+  $('btot').textContent=money(total);
+  $('ok').textContent='';
+  save();
+  toHans();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.id){sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id);render()}
+  else if(b.dataset.combo){const c=COMBOS.find(x=>x.id===b.dataset.combo);const on=c.items.every(id=>sel.has(id));c.items.forEach(id=>on?sel.delete(id):sel.add(id));render()}
+  else if(b.id==='clear'){sel.clear();render()}
+  else if(b.dataset.pic){$('lbimg').src='photos/'+b.dataset.pic+'.jpg';$('lbimg').alt=L(b.dataset.cap+' 的實拍照片','Photo of '+b.dataset.cap);$('lbcap').textContent=L(b.dataset.cap+'（實拍：'+(PICS[b.dataset.pic]||'')+'）',b.dataset.cap+' (actual photo: '+(PICS_EN[b.dataset.pic]||'')+')');$('lb').hidden=false;$('lbx').focus()}
+  else if(b.dataset.ref){const i=byId[b.dataset.ref];$('lbimg').src='refs/'+i.id+'.jpg';$('lbimg').alt=L(i.zh+' 的產品參考圖','Reference image of '+i.en);$('lbcap').textContent=(LANG==='en'?i.en+' (reference image, not the actual item)':(LANG==='zh'||LANG==='cn')?i.zh+'（產品參考圖，非實拍）':i.zh+'（產品參考圖，非實拍 · Reference image, not the actual item）')+(i.credit?L('　攝影：'+i.credit.by+'，'+i.credit.lic,'  Photo: '+i.credit.by+', '+i.credit.lic):'');$('lb').hidden=false;$('lbx').focus()}
+  else if(b.id==='lbx'){$('lb').hidden=true}
+  else if(b.dataset.gone){setState(b.dataset.gone,st(b.dataset.gone)==='gone'?'avail':'gone')}
+  else if(b.id==='smode'){seller=!seller;b.setAttribute('aria-pressed',seller);b.textContent=seller?'回到買家畫面':'開啟賣家模式';renderMenu()}
+  else if(b.id==='copy'){
+    const t=$('msg').value;
+    const fallback=()=>{$('msg').focus();$('msg').select();$('ok').textContent=L('已選取訊息，請手動複製（⌘C／Ctrl+C）。','Message selected. Copy it manually (⌘C / Ctrl+C).')};
+    try{navigator.clipboard.writeText(t).then(()=>{$('ok').textContent=L('已複製！貼到私訊裡傳給賣家即可。','Copied! Paste it into a message to the seller.')},fallback)}catch(err){fallback()}
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)$('lb').hidden=true});
+document.addEventListener('click',e=>{if(e.target.id==='lb')$('lb').hidden=true});
+async function setState(id,v){
+  if(!LABEL[v]||!byId[id])return;
+  if(!db){$('smsg').textContent='目前連不上狀態資料，改動無法儲存。請把要下架的品項告訴 Claude。';renderMenu();return}
+  const prev=live?live[id]:undefined;
+  live=Object.assign({},live,{[id]:v});renderMenu();
+  try{await db.doc('status/'+id).set({state:v});$('smsg').textContent=(v==='gone'?'已下架：':'已更新：')+byId[id].zh}
+  catch(err){live=Object.assign({},live,{[id]:prev});renderMenu();$('smsg').textContent='儲存失敗：只有賣家本人登入時能修改，或請稍後再試。'}
+}
+async function setPrice(id,raw){
+  const i=byId[id];if(!i)return;
+  const t=String(raw).trim();const v=t===''?null:Math.round(Number(t));
+  if(!okPrice(v)){$('smsg').textContent='價格請輸入 0 到 100000 之間的整數，或清空代表「私訊詢問」。';renderMenu();return}
+  if(v===i.price)return;
+  if(!db){$('smsg').textContent='目前連不上狀態資料，改動無法儲存。請把新價格告訴 Claude。';renderMenu();return}
+  const prev=livep?livep[id]:undefined;
+  livep=Object.assign({},livep,{[id]:v});applyPrices();renderMenu();
+  try{await db.doc('price/'+id).set({price:v});$('smsg').textContent='已更新價格：'+i.zh+' → '+tag(v)}
+  catch(err){livep=Object.assign({},livep);if(prev===undefined)delete livep[id];else livep[id]=prev;applyPrices();renderMenu();$('smsg').textContent='儲存失敗：只有賣家本人登入時能修改，或請稍後再試。'}
+}
+document.addEventListener('change',e=>{
+  const s=e.target.closest('select[data-st]');if(s){setState(s.dataset.st,s.value);return}
+  const p=e.target.closest('input[data-price]');if(p){setPrice(p.dataset.price,p.value);return}
+  if(e.target.name==='slot'){slot=e.target.value;try{localStorage.setItem('ms-slot',slot)}catch(err){}render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('input[data-price]')){e.preventDefault();e.target.blur()}});
+
+function showSeller(){return;/* 靜態版沒有賣家模式 */$('seller').hidden=false;$('smsg').textContent=SMSG}
+if(location.hash==='#seller')showSeller();
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1);
+  if(h==='seller'){showSeller();return}
+  if(LANGS[h]&&LANGS[h]!==LANG){if(LANG==='cn'||LANGS[h]==='cn'){location.reload();return}LANG=LANGS[h];applyStatic();renderMenu()}
+});
+/* 頁內跳轉用捲動，不改網址，讓 #zh／#en 連結保持不變 */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.lang)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
+applyStatic();applyPrices();renderMenu();
+if(LANG==='cn'){toHans();hansObs=new MutationObserver(()=>toHans());hansObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','placeholder']})}
+{const h=location.hash.slice(1);const t=h&&!LANGS[h]&&h!=='seller'&&document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),0)}
+
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  let user=null;
+  try{[db,user]=await Promise.all([c.use('db'),c.use('user')])}catch(e){return}
+  let owner=false;
+  try{owner=!!(user&&await user.isOwner())}catch(e){}
+  if(owner)showSeller();
+  if(owner||location.hash==='#seller')$('smsg').textContent=db?'正在載入狀態…':'目前連不上狀態資料，改動無法儲存。'
+  if(!db)return;
+  const timer=setTimeout(()=>{if(owner)$('smsg').textContent='狀態資料連線較慢，顯示的可能不是最新狀態。'},10000);
+  db.collection('status').onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);if(!$('seller').hidden)$('smsg').textContent=SMSG}
+    const m={};
+    snap.docs.forEach(d=>{const v=d.data()?.state;if(typeof v==='string'&&LABEL[v])m[d.id]=v});
+    live=m;renderMenu();
+  },()=>{clearTimeout(timer);if(owner)$('smsg').textContent='狀態資料連線中斷，請重新整理頁面。'});
+  db.collection('price').onSnapshot(snap=>{
+    const m={};
+    snap.docs.forEach(d=>{const v=d.data()?.price;if(v!==undefined&&okPrice(v))m[d.id]=v});
+    livep=m;applyPrices();renderMenu();
+  },()=>{});
+})();
+}
+</script>
+</body>
+</html>
